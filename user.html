@@ -1,0 +1,29 @@
+<!-- ... semua kode Anda di atas TIDAK DIUBAH ... -->
+<script>
+  // ... semua script Anda di atas TIDAK DIUBAH ...
+
+  // Status Kelulusan - Diperbaiki agar admin bisa setel lulus/tidak lulus
+  function lihatStatus() {
+    hideAll();
+    document.getElementById("statusKelulusan").classList.remove("hidden");
+    const s = JSON.parse(localStorage.getItem("dataSiswa")) || {};
+    // Ambil status kelulusan dari localStorage (di-set oleh admin)
+    const status = localStorage.getItem("statusKelulusan");
+    let msg = '';
+    if (status === "lulus") {
+      msg = `<strong style="color:var(--accent);">Selamat!</strong> Anda dinyatakan <b>LULUS</b> seleksi PPDB tahun ini.`;
+    } else if (status === "tidak") {
+      msg = `<strong style="color:var(--danger);">Mohon Maaf</strong>, Anda <b>TIDAK LULUS</b> seleksi PPDB tahun ini.`;
+    } else {
+      msg = `<strong style="color:gray;">Status kelulusan Anda <b>belum diverifikasi</b> panitia.</strong>`;
+    }
+    document.getElementById("kelulusanInfo").innerHTML = msg;
+  }
+
+  // ... sisanya TIDAK DIUBAH ...
+  window.onload = function() {
+    hideAll();
+    document.getElementById("loginFormPage").classList.remove("hidden");
+  }
+</script>
+<!-- ... sampai akhir file ... -->
